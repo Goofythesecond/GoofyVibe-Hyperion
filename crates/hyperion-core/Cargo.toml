@@ -1,0 +1,12 @@
+[package]
+name = "hyperion-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-dependency, bare-metal-optimized, empirically humanized Minecraft survival pathfinder"
+
+[lib]
+name = "hyperion_core"
+path = "src/lib.rs"
+
+[dependencies]

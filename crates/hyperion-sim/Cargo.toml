@@ -1,0 +1,17 @@
+[package]
+name = "hyperion-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Minecraft 26.3 physics simulator, 36 survival arenas, procedural stress bench & telemetry exporter"
+
+[lib]
+name = "hyperion_sim"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hyperion-bench"
+path = "src/main.rs"
+
+[dependencies]
+hyperion-core = { path = "../hyperion-core" }

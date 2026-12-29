@@ -1,0 +1,62 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = 'hyperion-fabric'
+}
+
+repositories {
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+
+    def linuxSo = file("../target/x86_64-unknown-linux-gnu/release/libhyperion_ffi.so")
+    def winDll = file("../target/x86_64-pc-windows-gnu/release/hyperion_ffi.dll")
+    if (linuxSo.exists()) {
+        from(linuxSo) { into "natives/linux-x86_64" }
+    }
+    if (winDll.exists()) {
+        from(winDll) { into "natives/windows-x86_64" }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    manifest {
+        attributes(
+            "Enable-Native-Access": "ALL-UNNAMED"
+        )
+    }
+}
+
+loom {
+    runs {
+        client {
+            vmArg("--enable-native-access=ALL-UNNAMED")
+        }
+    }
+}
